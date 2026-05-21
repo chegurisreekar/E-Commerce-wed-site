@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NovaCart — modern online shopping with smart search, wishlists, and secure checkout." />
+  <meta name="theme-color" content="#7c3aed" />
+
+  <title>NovaCart — Modern E-Commerce</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+
+<body>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner" id="promoBanner">
+    <span>🔥 Flash Sale — Use code <strong>NOVA20</strong> for 20% off at checkout</span>
+    <button class="promo-close" onclick="closePromo()" aria-label="Close promo">×</button>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="logo">
+      <img src="images/novacart-logo.png" alt="NovaCart Logo" class="logo-img">
+      <span class="logo-text">NovaCart</span>
+    </div>
+
+    <div class="search-bar">
+      <input type="search" id="searchInput" placeholder="Search products..." oninput="filterProducts()" aria-label="Search products">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#features">Features</a>
+      <a href="#admin">Admin</a>
+
+      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle dark/light mode" aria-label="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+
+      <button class="icon-btn" onclick="toggleWishlist()" title="Wishlist">
+        ♥ <span id="wishlistCount">0</span>
+      </button>
+
+      <button class="btn" onclick="openLogin()">Login</button>
+
+      <button class="btn" onclick="toggleCart()">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+
+    </div>
+
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+
+    <img src="images/novacart-logo.png" alt="NovaCart Logo" class="hero-logo">
+
+    <h1>Future of Online Shopping</h1>
+
+    <p>
+      Experience a futuristic e-commerce platform with smart search,
+      wishlists, quick view, dark mode, and seamless checkout.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn" onclick="scrollToProducts()">Explore Products</button>
+      <button class="btn btn-outline" onclick="openLogin()">Sign In Free</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <strong>50K+</strong>
+        <span>Happy Customers</span>
+      </div>
+      <div class="stat">
+        <strong>4.9★</strong>
+        <span>Average Rating</span>
+      </div>
+      <div class="stat">
+        <strong>24h</strong>
+        <span>Fast Delivery</span>
+      </div>
+    </div>
+
+  </section>
+
+
+
+  <!-- Products -->
+  <section class="products-section" id="products">
+
+    <h2 class="section-title">Trending Products</h2>
+
+    <div class="product-toolbar">
+
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-chip active" data-category="all" onclick="setCategory('all')">All</button>
+        <button class="filter-chip" data-category="electronics" onclick="setCategory('electronics')">Electronics</button>
+        <button class="filter-chip" data-category="audio" onclick="setCategory('audio')">Audio</button>
+        <button class="filter-chip" data-category="wearables" onclick="setCategory('wearables')">Wearables</button>
+        <button class="filter-chip" data-category="accessories" onclick="setCategory('accessories')">Accessories</button>
+        <button class="filter-chip" data-category="fashion" onclick="setCategory('fashion')">Fashion</button>
+        <button class="filter-chip" data-category="sports" onclick="setCategory('sports')">Sports</button>
+      </div>
+
+      <div class="sort-group">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect" onchange="filterProducts()">
+          <option value="default">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="products" id="productContainer"></div>
+
+    <p class="no-results" id="noResults" hidden>No products match your search. Try another keyword.</p>
+
+  </section>
+
+
+  <!-- Modern Features Strip -->
+  <section class="features-strip" id="features">
+
+    <div class="feature-card">
+      <span class="feature-icon">🚚</span>
+      <h3>Free Shipping</h3>
+      <p>On orders above ₹999</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">🔒</span>
+      <h3>Secure Payments</h3>
+      <p>UPI, cards & wallets</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">↩️</span>
+      <h3>Easy Returns</h3>
+      <p>7-day hassle-free returns</p>
+    </div>
+
+    <div class="feature-card">
+      <span class="feature-icon">💬</span>
+      <h3>24/7 Support</h3>
+      <p>Live chat & WhatsApp help</p>
+    </div>
+
+  </section>
+
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <h2 class="section-title">About NovaCart</h2>
+      <p class="about-text">
+        Welcome to NovaCart, the ultimate destination for premium, futuristic shopping. 
+        We blend cutting-edge aesthetics with an intuitive interface to curate a shopping 
+        experience like no other. Discover top-tier tech, fashion, and lifestyle products 
+        wrapped in a luxurious cyber-inspired design.
+      </p>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">🚀</div>
+          <h3>Warp-Speed Delivery</h3>
+          <p>Next-gen logistics ensuring your products arrive faster than ever.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🛡️</div>
+          <h3>Quantum Security</h3>
+          <p>Bank-grade encryption protecting your digital assets.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">💎</div>
+          <h3>Premium Quality</h3>
+          <p>Hand-picked, elite products curated for the modern lifestyle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Admin Panel -->
+  <section class="admin-panel" id="admin">
+
+    <h2>Admin Product Management</h2>
+
+    <input type="text" id="productName" placeholder="Product Name">
+
+    <input type="number" id="productPrice" placeholder="Price">
+
+    <input type="text" id="productImage" placeholder="Image URL">
+
+    <select id="productCategory">
+      <option value="electronics">Electronics</option>
+      <option value="audio">Audio</option>
+      <option value="wearables">Wearables</option>
+      <option value="accessories">Accessories</option>
+      <option value="fashion">Fashion</option>
+      <option value="sports">Sports</option>
+      <option value="other">Other</option>
+    </select>
+
+    <button class="btn" onclick="addProduct()">Add Product</button>
+
+  </section>
+
+
+  <!-- Wishlist Panel -->
+  <div class="side-panel" id="wishlistPanel">
+
+    <div class="panel-header">
+      <h2>Your Wishlist</h2>
+      <button class="icon-btn close-panel" onclick="toggleWishlist()" aria-label="Close wishlist">×</button>
+    </div>
+
+    <div id="wishlistItems"></div>
+
+    <p class="empty-msg" id="wishlistEmpty">Save items you love — tap ♥ on any product.</p>
+
+  </div>
+
+
+  <!-- Cart Panel -->
+  <div class="cart-panel" id="cartPanel">
+
+    <div class="panel-header">
+      <h2>Your Cart</h2>
+      <button class="icon-btn close-panel" onclick="toggleCart()" aria-label="Close cart">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <p class="empty-msg" id="cartEmpty">Your cart is empty. Start shopping!</p>
+
+    <div class="cart-summary" id="cartSummary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹<span id="cartSubtotal">0</span></span>
+      </div>
+      <div class="summary-row discount-row" id="discountRow" hidden>
+        <span>Discount (20%)</span>
+        <span>-₹<span id="cartDiscount">0</span></span>
+      </div>
+      <h3 class="total-row">Total: ₹<span id="cartTotal">0</span></h3>
+    </div>
+
+    <div class="checkout-box">
+
+      <h3>Checkout</h3>
+
+      <input type="text" id="checkoutName" placeholder="Full Name">
+      <input type="text" id="checkoutAddress" placeholder="Delivery Address">
+      <input type="tel" id="checkoutPhone" placeholder="Phone Number">
+      <input type="email" id="checkoutEmail" placeholder="Email (order updates)">
+
+      <div class="promo-input">
+        <input type="text" id="promoCode" placeholder="Promo code (e.g. NOVA20)">
+        <button class="btn btn-sm" onclick="applyPromo()">Apply</button>
+      </div>
+
+      <div class="payment-methods">
+        <span>UPI</span>
+        <span>💳 Card</span>
+        <span>📱 Wallet</span>
+        <span>COD</span>
+      </div>
+
+      <button class="btn btn-block" onclick="checkout()">Place Order</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal" onclick="closeQuickView(event)">
+
+    <div class="quick-view-box" onclick="event.stopPropagation()">
+
+      <button class="icon-btn close-panel" onclick="closeQuickView()" aria-label="Close">×</button>
+
+      <div class="qv-img-wrap">
+        <img id="qvImage" src="" alt="">
+      </div>
+      <div class="qv-details">
+        <span class="qv-category" id="qvCategory"></span>
+        <h2 id="qvName"></h2>
+        <div class="rating">★★★★★ <span id="qvRating">4.8</span></div>
+        <p id="qvDesc">Premium modern product with fast delivery.</p>
+        <div class="price" id="qvPrice"></div>
+        <div class="qv-actions">
+          <button class="btn" id="qvAddCart">Add to Cart</button>
+          <button class="btn btn-outline" id="qvWishlist">♥ Wishlist</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Login Modal -->
+  <div class="login-modal" id="loginModal" onclick="closeLoginOnOverlay(event)">
+
+    <div class="login-box" onclick="event.stopPropagation()">
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="loginForm">
+        <h2>Welcome Back</h2>
+        <p class="login-sub">Sign in to track orders & save wishlists</p>
+
+        <button class="social-btn" onclick="showToast('Google sign-in coming soon!', 'info')">
+          Continue with Google
+        </button>
+
+        <div class="divider"><span>or</span></div>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <label class="remember-row">
+          <input type="checkbox" id="rememberMe"> Remember me
+        </label>
+
+        <button class="btn btn-block" onclick="login()">Login</button>
+      </div>
+
+      <div id="signupForm" style="display: none;">
+        <h2>Create Account</h2>
+        <p class="login-sub">Join us for exclusive offers and faster checkout</p>
+
+        <button class="social-btn" onclick="showToast('Google sign-up coming soon!', 'info')">
+          Sign up with Google
+        </button>
+
+        <div class="divider"><span>or</span></div>
+
+        <input type="text" id="regUsername" placeholder="Full Name">
+        <input type="email" id="regEmail" placeholder="Email Address">
+        <input type="password" id="regPassword" placeholder="Password">
+
+        <button class="btn btn-block" onclick="signup()">Create Account</button>
+      </div>
+
+      <button class="btn close-btn" onclick="closeLogin()">Close</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Cookie Consent -->
+  <div class="cookie-banner" id="cookieBanner">
+    <p>We use cookies to improve your experience and remember your cart. <a href="#">Learn more</a></p>
+    <button class="btn btn-sm" onclick="acceptCookies()">Accept</button>
+  </div>
+
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+
+
+  <!-- Footer -->
+  <footer class="cyber-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="images/novacart-logo.png" alt="NovaCart Logo" class="logo-img">
+          <span class="logo-text">NovaCart</span>
+        </div>
+        <p>Shop smarter with search, wishlists, and secure checkout — built for the modern web.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#products">Products</a>
+        <a href="#" onclick="toggleWishlist(); return false;">Wishlist</a>
+        <a href="#" onclick="toggleCart(); return false;">Cart</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">Track Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get deals & new arrivals in your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Your email">
+          <button class="btn btn-sm" onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 NovaCart • Modern E-Commerce Website
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
